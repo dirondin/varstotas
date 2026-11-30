@@ -26,7 +26,7 @@ site() {
     cp -R web/site.css web/site.js web/i18n "$out/"
     # the versions on the buttons
     sed -e "s/__WEB_VERSION__/${WEB_VERSION:-$cargo_version}/" -e "s/__BETA_VERSION__/${BETA_VERSION:-$cargo_version}/" web/index.html > "$out/index.html"
-    cp web/img/* "$out/img/"
+    cp web/img/* web/app/icons/icon-192.png web/app/icons/apple-touch-icon.png "$out/img/"
     (cd docs/images && cp workbench.jpg desk-caddy.jpg gallery.jpg cut-diagram.png assembly.gif assembly-booklet.png "../../$out/img/")
 }
 if [ "$1" = "--site" ]; then site; ls -l "$out"; exit; fi
