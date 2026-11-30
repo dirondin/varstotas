@@ -61,6 +61,11 @@ h1 { font-size: clamp(2.2rem, 5.5vw, 3.6rem); letter-spacing: -.02em; }
 /* the release's buttons in the first row, the beta and the source in the second */
 .actions { flex-direction: column; }
 .actions .row { display: flex; flex-wrap: wrap; gap: 12px; }
+/* the second row's buttons under the first's, the same columns */
+.actions .main, .actions .minor { display: grid; grid-template-columns: 1fr 1fr; max-width: 520px; }
+.actions .main .btn { min-height: 64px; font-size: 1.1rem; }
+.actions .minor .btn { min-height: 36px; padding: 6px 14px; font-size: .9rem; font-weight: 500; color: var(--dim); }
+.actions .minor .btn:hover { color: var(--text); }
 .btn { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 10px 20px; border-radius: 10px; border: 1px solid var(--line); background: var(--card); color: var(--text); font-weight: 600; text-decoration: none; }
 .btn:hover { border-color: var(--dim); }
 .btn.primary { background: var(--accent); border-color: var(--accent); color: var(--accent-text); }
@@ -69,6 +74,9 @@ h1 { font-size: clamp(2.2rem, 5.5vw, 3.6rem); letter-spacing: -.02em; }
 /* the version a button gives, small under its label */
 .btn:has(.ver:not([hidden])) { flex-direction: column; gap: 4px; min-height: 56px; line-height: 1.2; }
 .btn .ver { font-size: 12px; font-weight: 500; opacity: 0.7; }
+/* a small button's version on its line, after a dot */
+.actions .minor .btn:has(.ver:not([hidden])) { flex-direction: row; align-items: baseline; gap: 0; min-height: 36px; padding-top: 8px; }
+.actions .minor .ver::before { content: "·"; margin: 0 6px; }
 .hero-shot { margin: 0; border-radius: 14px; overflow: hidden; box-shadow: var(--shadow); border: 1px solid var(--line); background: #ccc6bb; }
 .hero-shot video { width: 100%; }
 
@@ -122,7 +130,8 @@ figcaption { margin-top: 8px; font-size: .9rem; color: var(--dim); }
   .gallery .wide { grid-column: auto; }
   .device-row { flex-wrap: wrap; }
   .device.tablet { flex-basis: 100%; }
-  .actions .btn { flex: 1 1 100%; }
+  .actions .main { grid-template-columns: 1fr; }
+  .actions .main, .actions .minor { max-width: none; }
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 .gallery img[src$=".png"] { object-fit: contain; background: #fff; }
