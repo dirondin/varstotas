@@ -61,10 +61,10 @@ jobs:
     if: needs.plan.outputs.go == 'true'
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           ref: ${{ needs.plan.outputs.master }}
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           ref: ${{ needs.plan.outputs.tag }}
           path: release
@@ -82,7 +82,7 @@ jobs:
           [[ -d "$app" ]] || app=release/target/web
           [[ -f "$app/sw.js" ]] && scripts/web-worker.sh "$app"
           echo "APP=$app" >> "$GITHUB_ENV"
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: release-app
           path: ${{ env.APP }}
@@ -95,13 +95,13 @@ jobs:
     if: needs.plan.outputs.go == 'true'
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           ref: ${{ needs.plan.outputs.master }}
       - uses: ./.github/actions/web-tools
       - name: Build
         run: scripts/build-web.sh --beta
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: beta-app
           path: target/web-beta/app
@@ -118,7 +118,7 @@ jobs:
     env:
       TAG: ${{ needs.plan.outputs.tag }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           ref: ${{ needs.plan.outputs.master }}
       - name: Home page
@@ -127,21 +127,21 @@ jobs:
           BETA_VERSION="$(sed -n 's/^version = "\(.*\)"/\1/p' Cargo.toml | head -1)"
           export BETA_VERSION
           scripts/build-web.sh --site
-      - uses: actions/download-artifact@v4
+      - uses: actions/download-artifact@v8
         with:
           name: release-app
           path: target/web/app
-      - uses: actions/download-artifact@v4
+      - uses: actions/download-artifact@v8
         with:
           name: beta-app
           path: target/web/beta/app
       - name: The beta's address
         run: printf '<!doctype html><meta charset="utf-8"><meta http-equiv="refresh" content="0; url=app/"><title>Varstotas Beta</title><a href="app/">Varstotas Beta</a>\n' > target/web/beta/index.html
-      - uses: actions/upload-pages-artifact@v3
+      - uses: actions/upload-pages-artifact@v5
         with:
           path: target/web
       - id: deployment
-        uses: actions/deploy-pages@v4
+        uses: actions/deploy-pages@v5
       - name: Summary
         run: echo "[Site]($PAGE_URL) — app/ from $TAG, beta/app/ from master ${MASTER::7}" >> "$GITHUB_STEP_SUMMARY"
         env:

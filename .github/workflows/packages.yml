@@ -96,7 +96,7 @@ jobs:
       - if: env.TAP_TOKEN == ''
         run: echo "::notice::TAP_TOKEN is not set, the Homebrew tap and the Scoop bucket are not updated"
       - if: env.TAP_TOKEN != ''
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
       - name: Update dirondin/homebrew-tap and dirondin/scoop-bucket
         if: env.TAP_TOKEN != ''
         run: |
@@ -132,7 +132,7 @@ jobs:
       - if: env.AUR_SSH_KEY == ''
         run: echo "::notice::AUR_SSH_KEY is not set, AUR is not updated"
       - if: env.AUR_SSH_KEY != ''
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
       - name: PKGBUILD
         if: env.AUR_SSH_KEY != ''
         run: |
@@ -176,7 +176,7 @@ jobs:
 #         fi
 #     # the manifest template and Cargo.lock of the release itself
 #     - if: steps.repository.outputs.exists == 'true'
-#       uses: actions/checkout@v4
+#       uses: actions/checkout@v7
 #       with:
 #         ref: ${{ needs.release.outputs.commit }}
 #     # Flathub's bot test-builds the pull request; merging it publishes the update

@@ -20,24 +20,24 @@ jobs:
     name: Web build and smoke test
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - uses: ./.github/actions/web-tools
       - name: Clippy
         run: cargo clippy -p varstotas_app --target wasm32-unknown-unknown --locked -- -D warnings
       - name: Build
         run: scripts/build-web.sh
       # kept even when the smoke test fails (the run fails, so Publish release does not take it)
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: web-site
           path: target/web
           if-no-files-found: error
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v7
         with:
           node-version: 22
       - name: Smoke test
         run: node tests/web/smoke.mjs target/web target/web-smoke
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         if: always()
         with:
           name: web-smoke

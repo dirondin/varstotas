@@ -29,7 +29,7 @@ jobs:
     name: Tag matches Cargo.toml
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           ref: ${{ env.TAG }}
       - name: Version
@@ -99,7 +99,7 @@ jobs:
       run:
         shell: bash
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           ref: ${{ env.TAG }}
       - name: Version from the tag
@@ -124,7 +124,7 @@ jobs:
           dpkg -L varstotas
           varstotas --version | tee /dev/stderr | grep -q "^Varstotas $VARSTOTAS_VERSION "
           sudo apt-get remove -y varstotas
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: package-${{ matrix.name }}
           path: |
@@ -150,11 +150,11 @@ jobs:
     needs: build
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           ref: ${{ env.TAG }}
           sparse-checkout: tests
-      - uses: actions/download-artifact@v4
+      - uses: actions/download-artifact@v8
         with:
           # only the packages
           pattern: package-*
@@ -167,7 +167,7 @@ jobs:
       # the package tests (tests/release/README.md), kept beside the packages but not published
       - name: Package-test kit
         run: tests/release/kit.sh dist/release-tests
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: release-files
           path: dist/*
