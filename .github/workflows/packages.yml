@@ -65,7 +65,7 @@ jobs:
     steps:
       - if: env.WINGET_TOKEN == ''
         run: echo "::notice::WINGET_TOKEN is not set, winget is not updated"
-      # winget-releaser only updates a package that is already in winget-pkgs (the first version
+      # komac only updates a package that is already in winget-pkgs (the first version
       # is submitted by hand)
       - id: package
         if: env.WINGET_TOKEN != ''
@@ -75,15 +75,26 @@ jobs:
           else
             echo "::notice::Dirondin.Varstotas is not in winget-pkgs yet, winget is not updated"
           fi
-      # opens a pull request to microsoft/winget-pkgs from the token owner's fork
+      # komac writes the new version's manifests from the installers and the previous version's
+      # (which it copies the publisher from), the publisher is set to the installer's, and then
+      # komac opens a pull request to microsoft/winget-pkgs from the token owner's fork
       - if: steps.package.outputs.exists == 'true'
-        uses: vedantmgoyal9/winget-releaser@v2
-        with:
-          identifier: Dirondin.Varstotas
-          version: ${{ needs.release.outputs.version }}
-          release-tag: ${{ inputs.tag }}
-          installers-regex: '-setup\.exe$'
-          token: ${{ secrets.WINGET_TOKEN }}
+        env:
+          GITHUB_TOKEN: ${{ secrets.WINGET_TOKEN }}
+          GH_TOKEN: ${{ github.token }}
+          VERSION: ${{ needs.release.outputs.version }}
+          TAG: ${{ inputs.tag }}
+          KOMAC: 2.17.2
+          PUBLISHER: Michail Palubisak
+        run: |
+          curl -fsSL "https://github.com/russellbanks/Komac/releases/download/v$KOMAC/komac-$KOMAC-x86_64-unknown-linux-gnu.tar.gz" | tar xz komac
+          base="https://github.com/${{ github.repository }}/releases/download/$TAG"
+          mapfile -t urls < <(gh release view "$TAG" -R "${{ github.repository }}" --json assets -q '.assets[].name | select(endswith("-setup.exe"))' | sed "s|^|$base/|")
+          ./komac update Dirondin.Varstotas --version "$VERSION" --urls "${urls[@]}" --output out --exit
+          dir="out/manifests/d/Dirondin/Varstotas/$VERSION"
+          sed -i "s/^Publisher: .*/Publisher: $PUBLISHER/" "$dir/Dirondin.Varstotas.locale.en-US.yaml"
+          grep -H "Publisher:" "$dir"/*.yaml
+          ./komac submit "$dir" --yes
 
   taps:
     name: Homebrew tap and Scoop bucket
