@@ -93,9 +93,11 @@ Linux (AppImage, `.deb` or `.tar.gz`), the last two for x86_64 and Arm64, are on
 - winget: `winget install varstotas` runs the same installer quietly, `winget upgrade varstotas`
   brings it up to the latest release. The short name finds the package by its name; the exact
   form, for scripts, is `winget install --id Dirondin.Varstotas -e`.
-- `….zip`: portable; unzip anywhere and run `varstotas.exe`. Or with Scoop:
-  `scoop bucket add dirondin https://github.com/dirondin/scoop-bucket` and then
-  `scoop install dirondin/varstotas`.
+- `….zip`: portable; unzip anywhere and run `varstotas.exe`.
+- Scoop (the portable build): add the bucket once with
+  `scoop bucket add dirondin https://github.com/dirondin/scoop-bucket`, then
+  `scoop install varstotas`; `scoop update varstotas` brings it up to the latest release. The
+  short name finds the app in the added buckets; the exact form is `scoop install dirondin/varstotas`.
 - The builds are not signed, so SmartScreen may warn: **More info → Run anyway**.
 
 **Linux** (x86_64 and aarch64, glibc 2.35+: Ubuntu 22.04, Debian 12, Fedora 36 or newer)
