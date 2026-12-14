@@ -9,6 +9,9 @@
 # worker (scripts/web-worker.sh): the release's own may clear the beta's caches.
 # The github-pages environment allows the master branch and release-* tags.
 name: Web site
+# what started the run, in the list of runs (after a release the site is a job of the Publish
+# release run, which keeps that run's name)
+run-name: ${{ github.event_name == 'schedule' && 'Web site · nightly' || 'Web site · by hand' }}
 
 on:
   workflow_call:
