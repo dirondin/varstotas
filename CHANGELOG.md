@@ -5,7 +5,7 @@ a release's notes on GitHub start with its section. A section is `## <version> �
 followed by `- ` lines; a Release build fails when its version has no section here (a
 pre-release such as 0.3.0-rc.1 is listed under 0.3.0).
 
-## 0.4.0 — 2026-11-24
+## 0.4.0 — 2026-12-14
 
 - Compact interface for touch screens, tablets and phones (F8): a menu ring, the panels in a sheet, a dock of your tools, a number pad
 - Fingers and pen: one finger draws with a loupe, two pan and zoom, a tap of two fingers opens the context menu, a tap and a drag draws a selection box
