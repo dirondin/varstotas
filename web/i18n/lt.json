@@ -56,7 +56,7 @@
   "get-web-d": "Nieko nereikia diegti: dokumentai atidaromi iš jūsų disko ir įrašomi į jį.",
   "get-web-run": "Atidaryti Varstotas",
   "get-mac-d": "11 ar naujesnė, Apple Silicon ir Intel: .dmg arba Homebrew.",
-  "get-win-d": "10 ar naujesnė, x64 ir Arm: diegimo programa, nešiojamas .zip arba Scoop.",
+  "get-win-d": "10 ar naujesnė, x64 ir Arm: diegimo programa, nešiojamas .zip, winget arba Scoop.",
   "get-linux-d": "x86_64 ir Arm64: AppImage, .deb arba .tar.gz.",
   "get-all": "Visi atsisiuntimai ir versijų aprašymai",
   "get-notes": "Kaip įdiegti",

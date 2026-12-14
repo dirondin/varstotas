@@ -56,7 +56,7 @@
   "get-web-d": "Ничего не нужно устанавливать: документы открываются с вашего диска и сохраняются на него.",
   "get-web-run": "Открыть Varstotas",
   "get-mac-d": "11 и новее, Apple Silicon и Intel: .dmg или Homebrew.",
-  "get-win-d": "10 и новее, x64 и Arm: установщик, переносной .zip или Scoop.",
+  "get-win-d": "10 и новее, x64 и Arm: установщик, переносной .zip, winget или Scoop.",
   "get-linux-d": "x86_64 и Arm64: AppImage, .deb или .tar.gz.",
   "get-all": "Все загрузки и описание версий",
   "get-notes": "Как установить",
