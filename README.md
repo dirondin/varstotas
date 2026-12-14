@@ -33,6 +33,9 @@ everything can be scripted.
   importers, a Python client over a local bridge and an MCP server for AI agents.
 - **Formats** — import glTF / GLB, OBJ, STL, PLY, FBX, DAE, 3MF, DXF; export glTF / GLB, OBJ,
   STL, PLY, DAE, 3MF, PNG.
+- **On every screen** — native on macOS, Windows and Linux, and in the browser (an installable
+  app that works offline); on a tablet or a phone a compact interface for fingers and pen: big
+  targets, a menu ring, the tools in a dock, the panels in a sheet and a number pad (F8 switches it).
 - **Languages** — English, Russian, Lithuanian, Belarusian (Preferences → Interface → Language).
 
 <p>
@@ -49,6 +52,12 @@ everything can be scripted.
 <p>
   <img src="docs/images/assembly.gif" width="64%" alt="The Bookshelf demo in Window → Assembly: the slider explodes it, then the steps show the left side, its dowels, the shelves set onto them, the dowels in their right ends, the right side and the back">
   <img src="docs/images/assembly-booklet.png" width="30%" alt="A page of the Bookshelf's instructions booklet: step 2 of 6, the dowels going into the left side with arrows, 12 dowels and a note">
+</p>
+
+<p>
+  <img src="web/img/tablet.jpg" width="60%" alt="The compact interface on a tablet: the table demo with the floating buttons, the navigation buttons and the dock of tools">
+  <img src="web/img/phone.jpg" width="19%" alt="The compact interface on a phone: a bedside cabinet">
+  <img src="web/img/phone-menu.jpg" width="19%" alt="The menu ring on a phone">
 </p>
 
 <p align="center">
