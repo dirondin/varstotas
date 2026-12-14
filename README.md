@@ -79,8 +79,11 @@ Linux (AppImage, `.deb` or `.tar.gz`), the last two for x86_64 and Arm64, are on
 
 **macOS** 11+ (Apple Silicon and Intel)
 
-- `.dmg`: open it and drag Varstotas to Applications. Or with Homebrew:
-  `brew tap dirondin/tap`, then `brew install --cask varstotas`.
+- `.dmg`: open it and drag Varstotas to Applications.
+- Homebrew (the `.dmg`): add the tap once with `brew tap dirondin/tap`, then
+  `brew install --cask varstotas`; `brew upgrade --cask varstotas` brings it up to the latest
+  release. The short name finds the cask in the added taps; the exact form, which also adds the
+  tap, is `brew install --cask dirondin/tap/varstotas`.
 - The app is not notarized, so macOS blocks the first launch: open Varstotas once, then
   **System Settings → Privacy & Security → Open Anyway** (macOS 14 and earlier: right-click
   Varstotas → **Open** → **Open**). Or in Terminal:
