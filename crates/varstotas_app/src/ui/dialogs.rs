@@ -455,6 +455,7 @@ impl VarstotasApp {
                         ui.add_space(16.0);
                         ui.label(tr!("dialog-about-tagline"));
                         ui.add_space(14.0);
+                        ui.label(RichText::new(crate::COPYRIGHT).color(theme::text_dim()));
                         ui.label(RichText::new(tr!("dialog-about-licence")).color(theme::text_dim()));
                         ui.add_space(8.0);
                         ui.horizontal_wrapped(|ui| {

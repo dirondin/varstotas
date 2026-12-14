@@ -58,6 +58,8 @@ mod web;
 // Repository examples; available on GitHub once the project is pushed.
 /// The home page: the source repository (Help → About).
 const HOMEPAGE_URL: &str = "https://github.com/dirondin/varstotas";
+/// The copyright line (Help → About), as in LICENSE.
+const COPYRIGHT: &str = "© 2026 Michail Palubisak";
 const EXAMPLES_URL: &str = "https://github.com/dirondin/varstotas/tree/master/examples";
 const ISSUES_URL: &str = "https://github.com/dirondin/varstotas/issues/new";
 const APP_NAME: &str = "Varstotas"; // i18n-ignore
