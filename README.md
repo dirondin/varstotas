@@ -90,7 +90,9 @@ Linux (AppImage, `.deb` or `.tar.gz`), the last two for x86_64 and Arm64, are on
 
 - `…-setup.exe`: the installer asks whether to install for you only or for everyone, and adds a
   Start menu entry and the `.vrst` file type. Remove it in Settings → Apps.
-  Or with winget: `winget install Dirondin.Varstotas`.
+- winget: `winget install varstotas` runs the same installer quietly, `winget upgrade varstotas`
+  brings it up to the latest release. The short name finds the package by its name; the exact
+  form, for scripts, is `winget install --id Dirondin.Varstotas -e`.
 - `….zip`: portable; unzip anywhere and run `varstotas.exe`. Or with Scoop:
   `scoop bucket add dirondin https://github.com/dirondin/scoop-bucket` and then
   `scoop install dirondin/varstotas`.
