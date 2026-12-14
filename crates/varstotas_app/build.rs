@@ -32,8 +32,8 @@ fn main() {
     let mut res = winresource::WindowsResource::new();
     res.set("ProductName", "Varstotas")
         .set("FileDescription", "Varstotas — 3D modeler")
-        .set("CompanyName", "Varstotas")
-        .set("LegalCopyright", "MIT License");
+        .set("CompanyName", "Michail Palubisak")
+        .set("LegalCopyright", "Copyright (c) 2026 Michail Palubisak, MIT License");
     if let Ok(number) = build.parse::<u64>() {
         // major.minor.patch.build, 16 bits each
         let part = |v: &str| std::env::var(v).ok().and_then(|s| s.parse::<u64>().ok()).unwrap_or(0) & 0xffff;
